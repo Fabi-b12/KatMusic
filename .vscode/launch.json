@@ -1,0 +1,32 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "KatMusicApplication",
+            "request": "launch",
+            "mainClass": "com.streaming.KatMusic.KatMusicApplication"
+        },
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "${file}"
+        },
+        {
+            "type": "java",
+            "name": "KatMusicApplication",
+            "request": "launch",
+            "mainClass": "com.streaming.KatMusic.KatMusicApplication",
+            "projectName": "KatMusic",
+            "env": {
+                "DB_PASSWORD": "Fabri12%",
+                "SPOTIFY_CLIENT_ID": "5f8896dd609340418bc10df780e0ac54",
+                "SPOTIFY_CLIENT_SECRET": "262c13037cfd49bb9c9dba9d03b70868"
+            }
+        }
+    ]
+}

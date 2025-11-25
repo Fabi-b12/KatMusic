@@ -1,0 +1,345 @@
+#mainNav .navbar-brand {
+  color: #fffefe;
+  font-weight: 700;
+  padding: 0.9rem 0;
+}
+
+.plan-card {
+  background: #424546;         
+  color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, rotate 0.3s ease;
+  animation: cardFadeIn 1s ease-out;
+}
+
+.plan-card:hover {
+  transform: translateY(-8px) rotate(2deg);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+}
+
+.plan-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  font-family: 'Nunito', sans-serif;
+}
+
+.plan-price {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #90cfd1; 
+  font-family: 'Nunito', sans-serif;
+}
+
+.plan-price span {
+  font-size: 0.9rem;
+  color: #aaa;
+  font-family: 'Nunito', sans-serif;
+}
+
+.plan-card ul {
+  padding: 0;
+  margin: 20px 0;
+  font-size: 0.95rem;
+  font-family: 'Nunito', sans-serif;
+}
+
+.plan-card ul li {
+  margin: 10px 0;
+}
+
+.plan-card button {
+  border-radius: 25px;
+  font-weight: 600;
+  padding: 10px 20px;
+  font-family: 'Nunito', sans-serif;
+}
+
+.featured {
+  border: 2px solid #2ac2dd;
+}
+
+/*Video*/
+.hero {
+  position: absolute;
+  width: 100%;
+  height: 100%; /* Ajustamos a 100% del viewport */
+  min-height: 100vh; /* Mínimo para cubrir toda la página */
+  overflow: hidden;
+  z-index: -2;
+}
+
+.background-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+  z-index: -2; 
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%; /* Ajustamos al 100% */
+  background: linear-gradient(120deg, #00000060 0%, #00000060 100%);
+  z-index: -1;
+}
+
+/* Animaciones para las cartas */
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Estilos para la tabla - Diseño transparente */
+.container.mt-5 {
+  position: relative;
+  z-index: 1;
+  padding: 4rem 0;
+}
+
+.table-responsive {
+  margin-top: 2rem;
+}
+
+table.table-enhanced {
+  background: rgba(66, 69, 70, 0.7); /* Fondo semitransparente igual al de las cartas */
+  color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  border: none;
+  font-family: 'Nunito', sans-serif;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(5px); /* Efecto de difuminado del fondo */
+}
+
+table.table-enhanced thead {
+  background: rgba(42, 194, 221, 0.9); /* #2ac2dd con opacidad */
+  color: #fff;
+  font-weight: 700;
+}
+
+table.table-enhanced th {
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 1.2rem;
+  border-bottom: 1px solid rgba(144, 207, 209, 0.3);
+}
+
+table.table-enhanced td {
+  padding: 1.2rem;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 1.1rem;
+  border-bottom: 1px solid rgba(144, 207, 209, 0.1);
+}
+
+table.table-enhanced tbody tr {
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+table.table-enhanced tbody tr:hover {
+  transform: translateY(-2px);
+  background-color: rgba(58, 61, 63, 0.9); /* Fondo oscuro con opacidad */
+}
+
+h2.text-center {
+  font-family: 'Varela Round', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+/* Tema General */
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #121212;
+    color: #ffffff;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+/* Hero Section - Video Full-Cover */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: -1;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(18, 18, 18, 0.5);
+    z-index: 1;
+}
+
+/* Cards de Planes - Hover Simple */
+.card-hover {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #64a19d;
+}
+
+.card-hover:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0.5rem 1rem rgba(14, 241, 173, 0.3);
+    z-index: 1;
+}
+
+/* Tabla - Temática */
+.table-dark thead th {
+    background-color: #64a19d;
+    color: #121212;
+    border-color: #64a19d;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(14, 241, 173, 0.1);
+    transform: scale(1.01);
+    transition: all 0.2s ease;
+}
+
+/* Footer Social Icons */
+.social-icons {
+    gap: 1rem;
+}
+
+/* RESPONSIVIDAD - Media Queries */
+
+/* Móviles (hasta 576px) */
+@media (max-width: 576px) {
+    .hero-section {
+        height: 80vh; /* Reduce altura para menos scroll */
+    }
+    
+    .hero-video {
+        object-position: center top; /* Prioriza top en portrait */
+    }
+    
+    .display-4 {
+        font-size: 2rem; /* Texto más pequeño en Hero */
+    }
+    
+    .lead {
+        font-size: 1rem;
+    }
+    
+    .btn-lg {
+        padding: 0.5rem 1rem;
+        font-size: 1rem;
+    }
+    
+    /* Cards: Full-width, sin hover agresivo */
+    .card-hover:hover {
+        transform: scale(1.02); /* Hover mínimo para espacio */
+        box-shadow: 0 0.25rem 0.5rem rgba(14, 241, 173, 0.2);
+    }
+    
+    /* Tabla: Padding reducido, scroll horizontal */
+    .table th, .table td {
+        font-size: 0.8rem;
+        padding: 0.5rem 0.25rem;
+        text-align: center;
+    }
+    
+    /* Navbar: Full-width en toggler */
+    .navbar-nav .nav-link {
+        text-align: center;
+    }
+    
+    /* Footer: Icons en columna */
+    .social-icons {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+    }
+}
+
+/* Tablets (577px - 768px) */
+@media (min-width: 577px) and (max-width: 768px) {
+    .hero-section {
+        height: 90vh;
+    }
+    
+    .hero-video {
+        object-position: center;
+    }
+    
+    /* Cards: 2 columnas implícitas con col-md-4 + Bootstrap */
+    .row > .col-12.col-md-4 {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+    
+    .card-hover:hover {
+        transform: scale(1.03);
+    }
+    
+    /* Tabla: Sin scroll, pero padding ajustado */
+    .table th, .table td {
+        font-size: 0.9rem;
+        padding: 0.75rem;
+    }
+    
+    /* Footer: Icons en fila compacta */
+    .social-icons {
+        gap: 0.75rem;
+    }
+}
+
+/* Desktop (769px+) - Sin cambios, usa defaults */
+@media (min-width: 769px) {
+    .table-hover tbody tr:hover {
+        transform: scale(1.01); /* Hover completo solo en desktop */
+    }
+}
+
+       .table-dark thead th {
+         background-color: #64a19d; /* Acento verde vibrante */
+         color: #121212;
+         border-color: #64a19d;
+       }
+       .table-hover tbody tr:hover {
+         background-color: rgba(14, 241, 173, 0.1); /* Hover sutil en verde */
+         transform: scale(1.01); /* Agrandado leve en filas para interactividad */
+         transition: all 0.2s ease;
+       }
+       @media (max-width: 768px) {
+         .table th, .table td {
+           font-size: 0.9rem; /* Texto más pequeño en móviles para fit */
+           padding: 0.5rem;
+         }
+       }
+       

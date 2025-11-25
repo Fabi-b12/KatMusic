@@ -1,0 +1,2 @@
+-- Datos iniciales (solo se ejecutan si las tablas están vacías)
+-- Los datos ahora se insertan desde el CommandLineRunner en DatabaseInitializer.java

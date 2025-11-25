@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dashboard de usuario para KatMusic - gestiona tu perfil y plan de suscripción">
+    <title>Dashboard - KatMusic</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+        crossorigin="anonymous">
+    <!-- CSS Personalizado -->
+
+</head>
+
+<body class="bg-dark text-white">
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top" aria-label="Navegación principal">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">KatMusic</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="/planes">Planes</a></li>
+                    </ul>
+                    <ul class="navbar-nav ms-2">
+
+                        <li class="nav-item" th:if="${session.userNow == null}">
+                            <a class="nav-link" href="/logueo">Iniciar Sesión</a>
+                        </li>
+
+
+                        <li class="nav-item dropdown" th:if="${session.userNow != null}">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                <span th:text="${session.userNow.username}">Usuario</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                                <li><a class="dropdown-item" href="/perfil">Ver perfil</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item" href="/salir">Cerrar sesión</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Dashboard -->
+    <main class="py-5 text-center min-vh-100 d-flex align-items-center" aria-labelledby="dashboard-title">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-10 col-lg-8">
+                    <h1 class="display-4 fw-bold text-primary mb-4" id="dashboard-title">Tu Perfil</h1>
+                    <div class="card dashboard-card p-4 rounded-4 mx-auto shadow-lg" style="max-width: 600px;">
+                        <h2 class="h3 text-center mb-4">Perfil de Usuario</h2>
+                        <div class="row text-center g-4">
+                            <!-- Nombre -->
+                            <div class="col-12 col-md-4">
+                                <i class="fas fa-user fa-3x text-primary mb-2" aria-hidden="true"></i>
+                                <h3 class="h5">Nombre:</h3>
+                                <p class="fw-bold" th:text="${session.userNow.username}">Cargando...</p>
+                            </div>
+                            <!-- Email -->
+                            <div class="col-12 col-md-4">
+                                <i class="fas fa-envelope fa-3x text-primary mb-2" aria-hidden="true"></i>
+                                <h3 class="h5">Email:</h3>
+                                <p class="fw-bold" th:text="${session.userNow.email}">Cargando...</p>
+                            </div>
+                            <!-- Plan -->
+                            <div class="col-12 col-md-4">
+                                <i class="fas fa-music fa-3x text-primary mb-2" aria-hidden="true"></i>
+                                <h3 class="h5">Plan:</h3>
+                                <span class="plan-badge badge bg-primary" th:text="${session.userNow.plan}">Free</span>
+                                <p id="planMessage" class="text-warning mt-2" th:if="${session.userNow.plan == 'Free'}"
+                                    aria-live="polite">
+                                    Actualiza a Premium para más funcionalidades.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="text-center mt-4">
+                            <a href="/planes" class="btn btn-primary btn-lg me-2">Cambiar Plan</a>
+                            <a href="/payment/history" class="btn btn-outline-light btn-lg">Historial de Pagos</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="bg-dark py-4">
+        <div class="container text-center">
+            <p class="mb-0 text-white-50">&copy; 2025 KatMusic. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
+        crossorigin="anonymous"></script>
+    <!-- Custom JS -->
+    <script src="/js/scripts.js"></script>
+</body>
+
+</html>

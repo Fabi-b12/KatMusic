@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Formulario de Música - KatMusic</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="formulario">
+    <!--NAVEGACION-->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
+        <div class="container px-4 px-lg-5">
+            <a class="navbar-brand" href="index.html">KatMusic</a>
+            <button class="navbar-toggler navbar-toggler-right" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                Menu
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/music">Música</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/salir">Salir</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 pt-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-body p-4 p-md-5">
+                        <h2 class="card-title text-center mb-4" th:text="${music.idMusic != null ? 'Editar Música' : 'Nueva Música'}"></h2>
+
+                        <form th:action="${music.idMusic != null ? '/music/edit/' + music.idMusic : '/music'}" method="post">
+                            <div class="mb-3">
+                                <label for="titulo" class="form-label">Título:</label>
+                                <input type="text" id="titulo" name="titulo" th:value="${music.titulo}" class="form-control" required>
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}"></div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="duracion" class="form-label">Duración:</label>
+                                <input type="text" id="duracion" name="duracion" th:value="${music.duracion}" class="form-control" placeholder="e.g., 3:45" required>
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('duracion')}" th:errors="*{duracion}"></div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="reproducciones" class="form-label">Reproducciones:</label>
+                                <input type="number" id="reproducciones" name="reproducciones" th:value="${music.reproducciones}" class="form-control" min="0">
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('reproducciones')}" th:errors="*{reproducciones}"></div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="rutaArchivo" class="form-label">Ruta del Archivo:</label>
+                                <input type="text" id="rutaArchivo" name="rutaArchivo" th:value="${music.rutaArchivo}" class="form-control" placeholder="e.g., song.mp3" required>
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('rutaArchivo')}" th:errors="*{rutaArchivo}"></div>
+                            </div>
+                            <!-- Nota: Para simplificar, asumimos que artista y album se seleccionan por ID o se crean por separado -->
+                            <div class="mb-3">
+                                <label for="artista" class="form-label">ID Artista:</label>
+                                <input type="number" id="artista" name="artista.idArtista" th:value="${music.artista != null ? music.artista.idArtista : ''}" class="form-control" required>
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('artista')}" th:errors="*{artista}"></div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="album" class="form-label">ID Álbum (opcional):</label>
+                                <input type="number" id="album" name="album.idAlbum" th:value="${music.album != null ? music.album.idAlbum : ''}" class="form-control">
+                            </div>
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary">Guardar</button>
+                                <a th:href="@{/music}" class="btn btn-secondary">Cancelar</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer bg-black small text-white-50 mt-5">
+        <div class="d-flex justify-content-between align-items-center px-4 px-lg-5">
+            <div>
+                &copy; Your Website 2023
+            </div>
+            <div class="social-icons d-flex justify-content-md-end">
+                <a href="https://twitter.com" target="_blank" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                <a href="https://facebook.com" target="_blank" class="text-white me-3"><i class="fab fa-facebook"></i></a>
+                <a href="https://github.com" target="_blank" class="text-white"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/scripts.js"></script>
+</body>
+</html>

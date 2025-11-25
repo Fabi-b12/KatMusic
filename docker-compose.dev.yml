@@ -1,0 +1,105 @@
+version: '3.9'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:17-alpine
+    container_name: katmusic-postgres-dev
+    environment:
+      POSTGRES_DB: KatMusic
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Fabri12%
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data_dev:/var/lib/postgresql/data
+    networks:
+      - katmusic-network-dev
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Node.js API Server (Development with hot-reload)
+  nodejs:
+    build:
+      context: ./Node
+      dockerfile: Dockerfile
+    container_name: katmusic-nodejs-dev
+    ports:
+      - "3000:3000"
+    environment:
+      SPOTIFY_CLIENT_ID: ${SPOTIFY_CLIENT_ID:-5f8896dd609340418bc10df780e0ac54}
+      SPOTIFY_CLIENT_SECRET: ${SPOTIFY_CLIENT_SECRET:-262c13037cfd49bb9c9dba9d03b70868}
+      NODE_ENV: development
+    volumes:
+      # Montar código fuente para hot-reload
+      - ./Node:/app
+      - /app/node_modules # Evitar sobrescribir node_modules
+    command: npm run dev # Usar nodemon para auto-reload
+    networks:
+      - katmusic-network-dev
+    healthcheck:
+      test: [ "CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000/api/health" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # KatMusic Spring Boot Application (Development)
+  katmusic-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        JAR_FILE: KatMusic.jar
+    container_name: katmusic-app-dev
+    ports:
+      - "8082:8082"
+    environment:
+      # Database
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/KatMusic
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: Fabri12%
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
+
+      # Server
+      SERVER_PORT: 8082
+      SERVER_SERVLET_CONTEXT_PATH: /
+
+      # JPA/Hibernate
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_DEFER_DATASOURCE_INITIALIZATION: 'true'
+      SPRING_SQL_INIT_MODE: never
+      SPRING_JPA_SHOW_SQL: 'true' # Mostrar SQL en desarrollo
+      SPRING_JPA_PROPERTIES_HIBERNATE_FORMAT_SQL: 'true'
+
+      # Security (disable for dev)
+      SPRING_AUTOCONFIGURE_EXCLUDE: org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration
+
+      # Spotify API
+      SPOTIFY_CLIENT_ID: ${SPOTIFY_CLIENT_ID:-5f8896dd609340418bc10df780e0ac54}
+      SPOTIFY_CLIENT_SECRET: ${SPOTIFY_CLIENT_SECRET:-262c13037cfd49bb9c9dba9d03b70868}
+
+      # Node.js API
+      NODEJS_API_BASE_URL: http://nodejs:3000/api
+
+      # Spring DevTools (para hot-reload en Java)
+      SPRING_DEVTOOLS_RESTART_ENABLED: 'true'
+    depends_on:
+      postgres:
+        condition: service_healthy
+      nodejs:
+        condition: service_healthy
+    networks:
+      - katmusic-network-dev
+    restart: unless-stopped
+
+volumes:
+  postgres_data_dev:
+    driver: local
+
+networks:
+  katmusic-network-dev:
+    driver: bridge

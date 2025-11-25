@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Historial de Reproducción - KatMusic</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/music_player.css">
+</head>
+<body>
+    <!--NAVEGACION-->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
+        <div class="container px-4 px-lg-5">
+            <a class="navbar-brand" href="index.html">KatMusic</a>
+            <button class="navbar-toggler navbar-toggler-right" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                Menu
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/music">Mi Música</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/playlist">Playlists</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/history">Historial</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/salir">Salir</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="about-section text-center" id="history">
+        <div class="container px-4 px-lg-5">
+            <div class="row gx-4 gx-lg-5 justify-content-center">
+                <div class="col-lg-10">
+                    <h2 class="text-white mb-4">📚 Historial de Reproducción</h2>
+
+                    <!-- Reproducciones Recientes -->
+                    <div class="card bg-dark text-white mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-clock"></i> Reproducciones Recientes</h5>
+                        </div>
+                        <div class="card-body">
+                            <div th:if="${#lists.isEmpty(recentPlays)}" class="text-center text-muted">
+                                <i class="fas fa-music fa-3x mb-3"></i>
+                                <p>No tienes reproducciones recientes</p>
+                            </div>
+                            <div th:if="${!#lists.isEmpty(recentPlays)}" class="table-responsive">
+                                <table class="table table-dark table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Canción</th>
+                                            <th>Artista</th>
+                                            <th>Álbum</th>
+                                            <th>Reproducida</th>
+                                            <th>Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="play : ${recentPlays}">
+                                            <td th:text="${play.music.titulo}"></td>
+                                            <td th:text="${play.music.artista.nombre}"></td>
+                                            <td th:text="${play.music.album != null ? play.music.album.titulo : 'Sin álbum'}"></td>
+                                            <td th:text="${#temporals.format(play.playedAt, 'dd/MM/yyyy HH:mm')}"></td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary"
+                                                        th:onclick="'playSong(' + ${play.music.idMusic} + ')'">
+                                                    <i class="fas fa-play"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Historial Completo -->
+                    <div class="card bg-dark text-white">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-history"></i> Historial Completo</h5>
+                        </div>
+                        <div class="card-body">
+                            <div th:if="${#lists.isEmpty(history)}" class="text-center text-muted">
+                                <i class="fas fa-music fa-3x mb-3"></i>
+                                <p>No tienes historial de reproducción</p>
+                            </div>
+                            <div th:if="${!#lists.isEmpty(history)}" class="table-responsive">
+                                <table class="table table-dark table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Canción</th>
+                                            <th>Artista</th>
+                                            <th>Álbum</th>
+                                            <th>Reproducida</th>
+                                            <th>Veces Reproducida</th>
+                                            <th>Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="play : ${history}">
+                                            <td th:text="${play.music.titulo}"></td>
+                                            <td th:text="${play.music.artista.nombre}"></td>
+                                            <td th:text="${play.music.album != null ? play.music.album.titulo : 'Sin álbum'}"></td>
+                                            <td th:text="${#temporals.format(play.playedAt, 'dd/MM/yyyy HH:mm')}"></td>
+                                            <td>
+                                                <span class="badge bg-primary"
+                                                      th:text="${play.music.reproducciones} + ' veces'">
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary"
+                                                        th:onclick="'playSong(' + ${play.music.idMusic} + ')'">
+                                                    <i class="fas fa-play"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer bg-black small text-white-50 fixed-bottom">
+        <div class="d-flex justify-content-between align-items-center px-4 px-lg-5">
+            <div>
+                &copy; Your Website 2023
+            </div>
+            <div class="social-icons d-flex justify-content-md-end">
+                <a href="https://twitter.com" target="_blank" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                <a href="https://facebook.com" target="_blank" class="text-white me-3"><i class="fab fa-facebook"></i></a>
+                <a href="https://github.com" target="_blank" class="text-white"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/scripts.js"></script>
+    <script src="/js/music_player.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+.search-container {
+    background: linear-gradient(135deg, rgba(100, 161, 157, 0.1) 0%, rgba(255, 107, 107, 0.1) 100%);
+    border-radius: 15px;
+    padding: 2rem;
+    margin: 2rem 0;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.search-input {
+    border: 2px solid #64a19d;
+    border-radius: 25px;
+    padding: 0.75rem 1.5rem;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.search-input:focus {
+    border-color: #FF6B6B;
+    box-shadow: 0 0 0 0.2rem rgba(255, 107, 107, 0.25);
+}
+
+.search-btn {
+    background: linear-gradient(45deg, #64a19d, #FF6B6B);
+    border: none;
+    border-radius: 25px;
+    padding: 0.75rem 2rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.search-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(100, 161, 157, 0.4);
+}
+
+.track-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    margin: 1rem 0;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(100, 161, 157, 0.2);
+}
+
+.track-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.track-image {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.add-btn {
+    background: #64a19d;
+    border: none;
+    border-radius: 20px;
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+}
+
+.add-btn:hover {
+    background: #FF6B6B;
+    transform: scale(1.05);
+}
+
+.loading {
+    display: none;
+    text-align: center;
+    padding: 2rem;
+}
+
+.no-results {
+    text-align: center;
+    padding: 3rem;
+    color: #6c757d;
+}
+
+.preview-btn {
+    background: transparent;
+    border: 1px solid #64a19d;
+    color: #64a19d;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.preview-btn:hover {
+    background: #64a19d;
+    color: white;
+}

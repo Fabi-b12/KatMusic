@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planes - KatMusic</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS Personalizado -->
+    <link rel="stylesheet" href="css/style_Planes.css">
+</head>
+
+<body class="bg-dark text-white">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">KatMusic</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="/planes">Planes</a></li>
+                </ul>
+                <ul class="navbar-nav ms-2">
+
+                    <li class="nav-item" th:if="${session.userNow == null}">
+                        <a class="nav-link" href="/logueo">Iniciar Sesión</a>
+                    </li>
+
+
+                    <li class="nav-item dropdown" th:if="${session.userNow != null}">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            <span th:text="${session.userNow.username}">Usuario</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item" href="/perfil">Ver perfil</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="/salir">Cerrar sesión</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- Hero Section con Video de Fondo Optimizado para Responsividad -->
+    <section class="hero-section position-relative text-center text-white">
+        <video autoplay muted loop preload="auto" class="hero-video" id="heroVideo">
+            <source src="video/lop.mp4" type="video/mp4">
+            Tu navegador no soporta videos.
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="position-absolute top-50 start-50 translate-middle z-2">
+            <h1 class="display-4 fw-bold">Elige Tu Plan</h1>
+            <p class="lead">Accede a música ilimitada con KatMusic</p>
+            <a href="#plans" class="btn btn-primary btn-lg">Ver Planes</a>
+        </div>
+    </section>
+
+    <!-- Sección Planes (Cards Responsivas) -->
+    <section id="plans" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Nuestros Planes</h2>
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-4 mb-4">
+                    <div class="card card-hover bg-dark text-white h-100">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">KatMusic Free</h5>
+                            <p class="card-text">Escucha gratis con anuncios. Saltos limitados.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success"></i> Acceso básico</li>
+                                <li><i class="fas fa-times text-danger"></i> Sin descargas</li>
+                            </ul>
+                            <form th:if="${session.userNow != null}" th:action="@{/payment/upgrade}" method="post"
+                                style="display: inline;">
+                                <input type="hidden" name="planType" value="Free">
+                                <input type="hidden" name="paymentMethod" value="Free">
+                                <button type="submit" class="btn btn-outline-primary"
+                                    th:if="${session.userNow.plan != 'Free'}">Cambiar a Free</button>
+                                <span th:if="${session.userNow.plan == 'Free'}" class="text-success">Plan Actual</span>
+                            </form>
+                            <a th:if="${session.userNow == null}" href="/register"
+                                class="btn btn-outline-primary">Registrarse</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4 mb-4">
+                    <div class="card card-hover bg-dark text-white h-100 border-primary">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">KatMusic Premium</h5>
+                            <p class="card-text">Sin anuncios, saltos ilimitados y descargas.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success"></i> Todo ilimitado</li>
+                                <li><i class="fas fa-check text-success"></i> Descargas offline</li>
+                            </ul>
+                            <form th:if="${session.userNow != null}" th:action="@{/payment/upgrade}" method="post"
+                                style="display: inline;">
+                                <input type="hidden" name="planType" value="Premium">
+                                <select name="paymentMethod" class="form-select mb-2" required>
+                                    <option value="">Seleccionar método</option>
+                                    <option value="Credit Card">Tarjeta de Crédito</option>
+                                    <option value="PayPal">PayPal</option>
+                                </select>
+                                <button type="submit" class="btn btn-primary"
+                                    th:if="${session.userNow.plan != 'Premium'}">Elegir Plan - $9.99/mes</button>
+                                <span th:if="${session.userNow.plan == 'Premium'}" class="text-success">Plan
+                                    Actual</span>
+                            </form>
+                            <a th:if="${session.userNow == null}" href="/register" class="btn btn-primary">Elegir Plan -
+                                $9.99/mes</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4 mb-4">
+                    <div class="card card-hover bg-dark text-white h-100">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">KatMusic Familiar</h5>
+                            <p class="card-text">Para hasta 6 cuentas. Ideal para familias.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success"></i> 6 cuentas</li>
+                                <li><i class="fas fa-check text-success"></i> Controles parentales</li>
+                            </ul>
+                            <form th:if="${session.userNow != null}" th:action="@{/payment/upgrade}" method="post"
+                                style="display: inline;">
+                                <input type="hidden" name="planType" value="Familiar">
+                                <select name="paymentMethod" class="form-select mb-2" required>
+                                    <option value="">Seleccionar método</option>
+                                    <option value="Credit Card">Tarjeta de Crédito</option>
+                                    <option value="PayPal">PayPal</option>
+                                </select>
+                                <button type="submit" class="btn btn-outline-primary"
+                                    th:if="${session.userNow.plan != 'Familiar'}">Elegir Plan - $14.99/mes</button>
+                                <span th:if="${session.userNow.plan == 'Familiar'}" class="text-success">Plan
+                                    Actual</span>
+                            </form>
+                            <a th:if="${session.userNow == null}" href="/register"
+                                class="btn btn-outline-primary">Elegir Plan - $14.99/mes</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="py-5 bg-light text-dark">
+        <div class="container">
+            <h2 class="text-center mb-4">📊 Estadísticas de KatMusic</h2>
+            <div class="table-responsive">
+                <table class="table table-striped table-hover table-dark mx-auto" style="max-width: 800px;">
+                    <thead class="table-dark">
+                        <tr>
+                            <th scope="col">🎵 Canciones</th>
+                            <th scope="col">👤 Artistas</th>
+                            <th scope="col">▶️ Reproducciones</th>
+                            <th scope="col">📱 Usuarios</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1M+</td>
+                            <td>50K+</td>
+                            <td>500M+</td>
+                            <td>10M+</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="bg-dark py-4">
+        <div class="container">
+            <div class="row justify-content-between align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2023 KatMusic. Todos los derechos reservados.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="social-icons d-flex justify-content-md-end">
+                        <a href="https://twitter.com" target="_blank" class="text-white me-3"><i
+                                class="fab fa-twitter"></i></a>
+                        <a href="https://facebook.com" target="_blank" class="text-white me-3"><i
+                                class="fab fa-facebook"></i></a>
+                        <a href="https://github.com" target="_blank" class="text-white"><i
+                                class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- JS Personalizado (para Video en Móviles) -->
+    <script src="/js/scripts_Planes.js"></script>
+</body>
+
+</html>

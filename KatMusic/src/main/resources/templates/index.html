@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('KatMusic')}"></head>
+
+<body id="page-top">
+    <!--NAVEGACION-->
+    <nav th:replace="~{fragments/layout :: nav}"></nav>
+
+    <div class="main-content" style="padding-bottom: 5rem;">
+        <div class="hero">
+            <video autoplay muted loop playsinline class="background-video">
+                <source src="/video/Video2.mp4" type="video/mp4">
+                Tu navegador no soporta videos en HTML5.
+            </video>
+            <div class="content">
+                <h1>Bienvenido a KatMusic</h1>
+                <p>Tu música favorita en un solo lugar</p>
+            </div>
+        </div>
+
+        <!-- ACERCA DE-->
+        <section class="about-section text-center" id="about">
+            <div class="container px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5 justify-content-center">
+                    <div class="col-lg-8">
+                        <h2 class="text-white mb-4">🎵 Acerca de KatMusic</h2>
+                        <p class="text-white-50">
+                            En KatMusic creemos que la música es mucho más que sonido: es emoción, compañía y estilo de
+                            vida.
+                            Nuestro objetivo es ofrecerte una experiencia de streaming simple, moderna y personalizada,
+                            donde encuentres tu ritmo en cualquier momento y lugar.
+                        </p>
+                    </div>
+                </div>
+                <div class="row justify-content-center mt-4">
+                    <div class="col-12 col-md-8 col-lg-6">
+                        <img class="img-fluid rounded shadow" src="img/AcercaDe.webp" alt="Acerca de KatMusic" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="projects-section bg-light" id="projects">
+            <div class="container text-center">
+                <div class="row">
+                    <div class="col">
+                        <article class="about__icons">
+                            <img src="img/slideshow.svg" class="about__icon">
+                            <h3 class="about__title">Descubre nuevos géneros</h3>
+                            <p class="about__paragrah">Explora desde indie hasta electrónica, y encuentra el sonido que
+                                te define.</p>
+                        </article>
+                    </div>
+
+                    <div class="col">
+                        <article class="about__icons">
+                            <img src="img/microphone.svg" class="about__icon">
+                            <h3 class="about__title">Artistas emergentes</h3>
+                            <p class="about__paragrah">Conoce a los talentos que están revolucionando la música hoy.</p>
+                        </article>
+                    </div>
+
+                    <div class="col">
+                        <article class="about__icons">
+                            <img src="img/playlist.svg" class="about__icon">
+                            <h3 class="about__title">Listas personalizadas</h3>
+                            <p class="about__paragrah">Crea y comparte playlists para cada estado de ánimo o momento.
+                            </p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonies / Artists -->
+        <section class="projects-section bg-black">
+            <section class="testimony" id="artistas">
+                <div class="testimony__container container">
+                    <img src="img/leftarrow.svg" class="testimony__arrow" id="before">
+
+                    <!-- Artist 1 -->
+                    <section class="testimony__body testimony__body--show" data-id="1">
+                        <div class="testimony__texts">
+                            <h2 class="subtitle">Gustavo Cerati, Rock Alternativo · Argentina </h2>
+                            <p class="testimony__review">Gustavo Cerati fue un guitarrista que formó una de las bandas
+                                más icónicas de la historia. Primero se llamó Estereotipos, pero como este nombre no
+                                funcionó, decidió nombrarla como Soda Stereo.</p>
+                            <button class="btn btn-outline-primary btn-sm follow-btn mt-2" data-artist="1"
+                                th:if="${session.userNow != null}">
+                                <i class="fas fa-plus"></i> Seguir
+                            </button>
+                            <button class="btn btn-outline-secondary btn-sm mt-2" th:if="${session.userNow == null}"
+                                data-bs-toggle="modal" data-bs-target="#loginModal">
+                                <i class="fas fa-sign-in-alt"></i> Inicia sesión para seguir
+                            </button>
+                        </div>
+                        <figure class="testimony__picture">
+                            <img src="img/gustavo-cerati-1.jpg" class="testimony__img">
+                        </figure>
+                    </section>
+
+                    <!-- Artist 2 -->
+                    <section class="testimony__body" data-id="2">
+                        <div class="testimony__texts">
+                            <h2 class="subtitle">José José, Balada Romántica · México</h2>
+                            <p class="testimony__review">También conocido como "El Príncipe de la Canción", fue uno de
+                                los artistas latinos que más éxito tuvo durante las décadas de 1970 y 1980.</p>
+                            <button class="btn btn-outline-primary btn-sm follow-btn mt-2" data-artist="2"
+                                th:if="${session.userNow != null}">
+                                <i class="fas fa-plus"></i> Seguir
+                            </button>
+                            <button class="btn btn-outline-secondary btn-sm mt-2" th:if="${session.userNow == null}"
+                                data-bs-toggle="modal" data-bs-target="#loginModal">
+                                <i class="fas fa-sign-in-alt"></i> Inicia sesión para seguir
+                            </button>
+                        </div>
+                        <figure class="testimony__picture">
+                            <img src="img/Jose Jose.jpeg" class="testimony__img">
+                        </figure>
+                    </section>
+
+                    <!-- Artist 3 -->
+                    <section class="testimony__body" data-id="3">
+                        <div class="testimony__texts">
+                            <h2 class="subtitle">Nirvana, Grunge · EE.UU.</h2>
+                            <p class="testimony__review">Nirvana fue una de las bandas de más corto recorrido y al mismo
+                                tiempo de las más influyentes en el rock de finales del siglo XX.</p>
+                            <button class="btn btn-outline-primary btn-sm follow-btn mt-2" data-artist="3"
+                                th:if="${session.userNow != null}">
+                                <i class="fas fa-plus"></i> Seguir
+                            </button>
+                            <button class="btn btn-outline-secondary btn-sm mt-2" th:if="${session.userNow == null}"
+                                data-bs-toggle="modal" data-bs-target="#loginModal">
+                                <i class="fas fa-sign-in-alt"></i> Inicia sesión para seguir
+                            </button>
+                        </div>
+                        <figure class="testimony__picture">
+                            <img src="img/Nirvana.jpg" class="testimony__img">
+                        </figure>
+                    </section>
+
+                    <!-- Artist 4 -->
+                    <section class="testimony__body" data-id="4">
+                        <div class="testimony__texts">
+                            <h2 class="subtitle">Bruno Mars, Funk Pop · EE.UU.</h2>
+                            <p class="testimony__review">Peter Gene Hernandez, conocido profesionalmente como Bruno
+                                Mars, es un cantante, compositor, productor musical, multiinstrumentista y bailarín
+                                estadounidense.</p>
+                            <button class="btn btn-outline-primary btn-sm follow-btn mt-2" data-artist="4"
+                                th:if="${session.userNow != null}">
+                                <i class="fas fa-plus"></i> Seguir
+                            </button>
+                            <button class="btn btn-outline-secondary btn-sm mt-2" th:if="${session.userNow == null}"
+                                data-bs-toggle="modal" data-bs-target="#loginModal">
+                                <i class="fas fa-sign-in-alt"></i> Inicia sesión para seguir
+                            </button>
+                        </div>
+                        <figure class="testimony__picture">
+                            <img src="img/Bruno-Mars.jpg" class="testimony__img">
+                        </figure>
+                    </section>
+
+                    <!-- Artist 5 -->
+                    <section class="testimony__body" data-id="5">
+                        <div class="testimony__texts">
+                            <h2 class="subtitle">Billie Eilish, Pop Alternativo · EE.UU.</h2>
+                            <p class="testimony__review">Billie Eilish es una cantante y compositora estadounidense que
+                                transformó la música pop con su estilo innovador y minimalista.</p>
+                            <button class="btn btn-outline-primary btn-sm follow-btn mt-2" data-artist="5"
+                                th:if="${session.userNow != null}">
+                                <i class="fas fa-plus"></i> Seguir
+                            </button>
+                            <button class="btn btn-outline-secondary btn-sm mt-2" th:if="${session.userNow == null}"
+                                data-bs-toggle="modal" data-bs-target="#loginModal">
+                                <i class="fas fa-sign-in-alt"></i> Inicia sesión para seguir
+                            </button>
+                        </div>
+                        <figure class="testimony__picture">
+                            <img src="img/Billie.webp" class="testimony__img">
+                        </figure>
+                    </section>
+
+                    <img src="/img/rightarrow.svg" class="testimony__arrow" id="next">
+                </div>
+            </section>
+        </section>
+    </div>
+
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+
+    <!-- Login Modal Fragment -->
+    <div th:replace="~{fragments/layout :: loginModal}"></div>
+
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+
+    <!-- Page specific scripts -->
+    <script src="/js/slider.js"></script>
+</body>
+
+</html>

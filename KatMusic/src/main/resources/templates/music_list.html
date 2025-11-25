@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Mi Música - KatMusic')}">
+    <link rel="stylesheet" href="/css/music_player.css">
+</head>
+
+<body>
+    <!--NAVEGACION-->
+    <nav th:replace="~{fragments/layout :: nav}"></nav>
+
+    <div class="main-content" style="padding-bottom: 5rem;">
+        <section class="about-section text-center" id="music"
+            style="background: linear-gradient(to bottom, #000000, #1a1a1a);">
+            <div class="container px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5 justify-content-center">
+                    <div class="col-lg-8">
+                        <h2 class="text-white mb-4 fw-bold">🎵 Mi Música</h2>
+                        <p class="text-white-50 lead">
+                            Tu colección personal. Escucha, disfruta y organiza tus canciones favoritas.
+                        </p>
+
+                        <!-- Audio Visualizer -->
+                        <div
+                            class="visualizer-container mb-4 p-3 bg-black rounded-4 shadow-lg border border-secondary border-opacity-25">
+                            <canvas id="audioVisualizer" width="800" height="200" class="w-100 rounded"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="projects-section bg-light py-5">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-12">
+                        <!-- Feedback Messages -->
+                        <div th:if="${success}"
+                            class="alert alert-success alert-dismissible fade show shadow-sm rounded-3" role="alert">
+                            <i class="fas fa-check-circle me-2"></i> <span th:text="${success}"></span>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        <div th:if="${error}" class="alert alert-danger alert-dismissible fade show shadow-sm rounded-3"
+                            role="alert">
+                            <i class="fas fa-exclamation-circle me-2"></i> <span th:text="${error}"></span>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+
+                        <!-- Actions Bar -->
+                        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+                            <h3 class="fw-bold text-dark mb-0">Biblioteca</h3>
+                            <div class="d-flex gap-2">
+                                <a href="/music/search" class="btn btn-primary rounded-pill px-4 shadow-sm">
+                                    <i class="fas fa-search me-2"></i>Buscar Música
+                                </a>
+                                <!-- Removed Edit/Delete All for standard user safety/UX -->
+                            </div>
+                        </div>
+
+                        <!-- Mobile View (Cards) -->
+                        <div class="d-block d-md-none">
+                            <div class="row g-3">
+                                <div class="col-12" th:each="music : ${musicList}">
+                                    <div class="card shadow-sm border-0 rounded-4">
+                                        <div class="card-body p-3">
+                                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                                <h5 class="card-title fw-bold mb-0 text-truncate"
+                                                    th:text="${music.titulo}"></h5>
+                                                <div class="dropdown">
+                                                    <button class="btn btn-link text-muted p-0" type="button"
+                                                        data-bs-toggle="dropdown" aria-expanded="false">
+                                                        <i class="fas fa-ellipsis-v"></i>
+                                                    </button>
+                                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow">
+                                                        <li><a class="dropdown-item" href="#"
+                                                                th:attr="onclick='showAddToPlaylistFromList(' + ${music.idMusic} + ', \'' + ${#strings.escapeJavaScript(music.titulo)} + '\')'">
+                                                                <i class="fas fa-list me-2"></i>Agregar a Playlist
+                                                            </a></li>
+                                                        <li>
+                                                            <hr class="dropdown-divider">
+                                                        </li>
+                                                        <li><a class="dropdown-item text-danger"
+                                                                th:href="@{/music/delete/} + ${music.idMusic}"
+                                                                onclick="return confirm('¿Eliminar de tu biblioteca?')">
+                                                                <i class="fas fa-trash me-2"></i>Eliminar
+                                                            </a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            <p class="card-text text-muted small mb-3">
+                                                <span class="d-block"><i class="fas fa-user me-1"></i> <span
+                                                        th:text="${music.artista.nombre}"></span></span>
+                                                <span class="d-block"><i class="fas fa-compact-disc me-1"></i> <span
+                                                        th:text="${music.album != null ? music.album.titulo : 'Sin álbum'}"></span></span>
+                                            </p>
+                                            <div class="d-flex gap-2">
+                                                <button
+                                                    class="btn btn-success btn-sm rounded-pill px-3 flex-grow-1 play-btn"
+                                                    th:data-song-id="${music.idMusic}"
+                                                    th:data-song-url="@{${music.rutaArchivo}}" onclick="playSong(this)">
+                                                    <i class="fas fa-play me-1"></i> Reproducir
+                                                </button>
+                                                <button
+                                                    class="btn btn-outline-secondary btn-sm rounded-pill px-3 flex-grow-1 pause-btn d-none"
+                                                    th:data-song-id="${music.idMusic}" onclick="pauseSong(this)">
+                                                    <i class="fas fa-pause me-1"></i> Pausa
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Desktop View (Table) -->
+                        <div class="d-none d-md-block bg-white rounded-4 shadow-sm overflow-hidden">
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0 align-middle">
+                                    <thead class="bg-light">
+                                        <tr>
+                                            <th class="border-0 ps-4 py-3">Título</th>
+                                            <th class="border-0 py-3">Artista</th>
+                                            <th class="border-0 py-3">Álbum</th>
+                                            <th class="border-0 py-3">Duración</th>
+                                            <th class="border-0 py-3 text-center">Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="music : ${musicList}" class="transition-hover">
+                                            <td class="ps-4">
+                                                <div class="d-flex align-items-center">
+                                                    <div class="play-icon-wrapper me-3">
+                                                        <button
+                                                            class="btn btn-success btn-sm rounded-circle play-btn shadow-sm"
+                                                            style="width: 32px; height: 32px; padding: 0;"
+                                                            th:data-song-id="${music.idMusic}"
+                                                            th:data-song-url="@{${music.rutaArchivo}}"
+                                                            onclick="playSong(this)">
+                                                            <i class="fas fa-play fa-xs"></i>
+                                                        </button>
+                                                        <button
+                                                            class="btn btn-secondary btn-sm rounded-circle pause-btn shadow-sm d-none"
+                                                            style="width: 32px; height: 32px; padding: 0;"
+                                                            th:data-song-id="${music.idMusic}"
+                                                            onclick="pauseSong(this)">
+                                                            <i class="fas fa-pause fa-xs"></i>
+                                                        </button>
+                                                    </div>
+                                                    <span class="fw-bold text-dark" th:text="${music.titulo}"></span>
+                                                </div>
+                                            </td>
+                                            <td class="text-muted" th:text="${music.artista.nombre}"></td>
+                                            <td class="text-muted"
+                                                th:text="${music.album != null ? music.album.titulo : '-'}"></td>
+                                            <td class="text-muted" th:text="${music.duracion}"></td>
+                                            <td class="text-center">
+                                                <div class="dropdown">
+                                                    <button class="btn btn-light btn-sm rounded-circle" type="button"
+                                                        data-bs-toggle="dropdown">
+                                                        <i class="fas fa-ellipsis-h text-muted"></i>
+                                                    </button>
+                                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow">
+                                                        <li><a class="dropdown-item" href="#"
+                                                                th:attr="onclick='showAddToPlaylistFromList(' + ${music.idMusic} + ', \'' + ${#strings.escapeJavaScript(music.titulo)} + '\')'">
+                                                                <i class="fas fa-list me-2 text-primary"></i>Agregar a
+                                                                Playlist
+                                                            </a></li>
+                                                        <li>
+                                                            <hr class="dropdown-divider">
+                                                        </li>
+                                                        <li><a class="dropdown-item text-danger"
+                                                                th:href="@{/music/delete/} + ${music.idMusic}"
+                                                                onclick="return confirm('¿Eliminar de tu biblioteca?')">
+                                                                <i class="fas fa-trash me-2"></i>Eliminar
+                                                            </a></li>
+                                                    </ul>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Empty State -->
+                        <div th:if="${#lists.isEmpty(musicList)}" class="text-center py-5">
+                            <div class="mb-3">
+                                <i class="fas fa-music fa-4x text-muted opacity-25"></i>
+                            </div>
+                            <h4 class="text-muted">Tu biblioteca está vacía</h4>
+                            <p class="text-muted mb-4">Busca canciones y agrégalas para empezar a escuchar.</p>
+                            <a href="/music/search" class="btn btn-primary rounded-pill px-4">
+                                Ir al Buscador
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+
+    <!-- Login Modal -->
+    <div th:replace="~{fragments/layout :: loginModal}"></div>
+
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+    <script src="/js/music_player.js"></script>
+    <script>
+        function showAddToPlaylistFromList(musicId, title) {
+            fetch('/api/v1/playlists/user')
+                .then(response => response.json())
+                .then(playlists => {
+                    if (playlists.length === 0) {
+                        alert('No tienes playlists creadas. Crea una playlist primero.');
+                        return;
+                    }
+
+                    const playlistsHtml = playlists.map(playlist => `
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="playlistSelection" value="${playlist.idPlaylist}" id="playlist${playlist.idPlaylist}">
+                            <label class="form-check-label" for="playlist${playlist.idPlaylist}">
+                                ${playlist.nombre}
+                            </label>
+                        </div>
+                    `).join('');
+
+                    const modalHtml = `
+                        <div class="modal fade" id="addToPlaylistModalList" tabindex="-1" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered">
+                                <div class="modal-content border-0 shadow-lg rounded-4">
+                                    <div class="modal-header border-0">
+                                        <h5 class="modal-title fw-bold">Agregar a Playlist</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <p class="text-muted mb-3">Selecciona dónde quieres guardar <strong>"${title}"</strong>:</p>
+                                        <div class="bg-light p-3 rounded-3 mb-3" style="max-height: 200px; overflow-y: auto;">
+                                            ${playlistsHtml}
+                                        </div>
+                                        <div class="d-grid">
+                                            <button type="button" class="btn btn-primary rounded-pill fw-bold" onclick="addToSelectedPlaylistFromList(${musicId})">
+                                                Guardar Canción
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                    const existingModal = document.getElementById('addToPlaylistModalList');
+                    if (existingModal) existingModal.remove();
+
+                    document.body.insertAdjacentHTML('beforeend', modalHtml);
+                    const modal = new bootstrap.Modal(document.getElementById('addToPlaylistModalList'));
+                    modal.show();
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Error al cargar las playlists');
+                });
+        }
+
+        function addToSelectedPlaylistFromList(musicId) {
+            const selectedPlaylist = document.querySelector('#addToPlaylistModalList input[name="playlistSelection"]:checked');
+            if (!selectedPlaylist) {
+                alert('Por favor selecciona una playlist');
+                return;
+            }
+
+            const playlistId = selectedPlaylist.value;
+
+            fetch(`/playlist/${playlistId}/add-music/${musicId}`, {
+                method: 'POST'
+            })
+                .then(response => {
+                    if (response.ok) {
+                        const modal = bootstrap.Modal.getInstance(document.getElementById('addToPlaylistModalList'));
+                        modal.hide();
+                        // Show success toast or alert
+                        alert('¡Canción agregada exitosamente!');
+                    } else {
+                        return response.text().then(error => alert('Error: ' + error));
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Error de conexión');
+                });
+        }
+    </script>
+</body>
+
+</html>
